@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Emissão de NF-e</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Loader Overlay -->
+  <div id="loaderOverlay" class="loader-overlay" aria-live="polite" aria-busy="true">
+    <div class="loader-card">
+      <div class="brand-line">
+        <span class="secure"><span class="dot"></span> Canal seguro</span>
+      </div>
+      <div class="box-anim" aria-hidden="true">
+        <div class="box"></div>
+        <div class="dot"></div>
+      </div>
+      <div class="bar"><div class="bar-fill" id="loaderFill"></div></div>
+      <div class="msg" id="loaderMsg">Validando status do pedido…</div>
+    </div>
+  </div>
+
+  <!-- Top stripe -->
+  <div class="ribbon">
+    <div class="wrap">
+      <div class="left">
+        <span class="x">×</span>
+      </div>
+      <div class="right"><span class="shield">Pagamento 100% seguro</span></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="card hero">
+      <header class="hero-head">
+        <h1>Seus pedidos</h1>
+        <div class="order">#<span id="order">4672</span></div>
+      </header>
+
+      <div class="status">
+        <div class="chip ok">
+          <div class="t">Status</div>
+          <div class="b"><span class="dot"></span> Pagamento concluído</div>
+        </div>
+        <div class="chip warn">
+          <div class="t">Pendência</div>
+          <div class="b"><span class="warn-ico">!</span> Emitir sua nota fiscal</div>
+        </div>
+      </div>
+
+      <p class="lead">
+        Parabéns! Seu pagamento foi concluído com sucesso. Para liberar a expedição, é necessário realizar a
+        <strong>emissão da NF-e</strong>. Clique abaixo para prosseguir.
+      </p>
+
+      <button id="btnEmitir" class="btn primary">Emitir NF-e agora</button>
+    </section>
+
+    <section class="card info">
+      <h3>Por que isso é necessário?</h3>
+      <ul>
+        <li>NF-e é obrigatória para despacho do produto.</li>
+        <li>A taxa de emissão é única (<strong id="valorInline">R$ 44,71</strong>).</li>
+        <li>Processamento automático e confirmação por e‑mail.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container flex between center">
+      <div class="brand-min">TikTok Shop × NFS-e</div>
+      <div class="copy">© <span id="year"></span> Emissão de Nota</div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+      <div class="modal-header">
+        <h2 id="modalTitle">Emissão da Nota Fiscal</h2>
+        <p id="modalDesc" class="muted">Regularize a pendência para liberarmos seu envio.</p>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar"><span id="progress"></span></div>
+        <div id="countdown" class="time">10:00</div>
+      </div>
+
+      <div class="modal-body">
+        <div class="alert soft">
+          Identificamos a falta da <strong>NF-e</strong> deste pedido. Para liberar o despacho, é necessário efetuar a
+          <strong>TENF</strong> (Taxa de Emissão da Nota Fiscal).
+        </div>
+
+        <div class="checkout">
+          <div class="price-row">
+            <span>Taxa de emissão (TENF)</span>
+            <strong id="valorNF">R$ 44,71</strong>
+          </div>
+          <a id="pagarBtn" class="btn primary huge" target="_blank" rel="noopener">PAGAR TENF — R$ 44,71</a>
+          <small class="hint">Após o pagamento, a NF-e é emitida automaticamente.</small>
+
+          <div class="alt">
+            <a id="suporteLink" class="btn ghost">Falar com suporte</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="js/script.js"></script>
+
+
+</body></html>
